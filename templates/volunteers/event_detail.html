@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h1>{{ event.event_name }}</h1>
+
+    <hr>
+
+    <p>
+        <strong>Event Place:</strong>
+        {{ event.event_place }}
+    </p>
+    <p>
+        <strong>Event Date:</strong>
+        {{ event.event_date|default:"To be announced" }}
+    </p>
+
+    <h5>Description</h5>
+
+    <p>{{ event.description }}</p>
+
+
+    {% if user.is_authenticated %}
+
+        {% if already_joined %}
+    <button class="btn btn-secondary"
+                    disabled>
+                Already Joined
+            </button>
+
+        {% else %}
+
+            <form method="POST"
+                  action="{% url 'join_event' event.id %}">
+
+                {% csrf_token %}
+                <button class="btn btn-success"
+                        type="submit">
+
+                    Join Event
+
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    {% else %}
+    <a href="{% url 'register' %}?event={{ event.id }}"
+           class="btn btn-success">
+
+            Register and Join Event
+
+        </a>
+
+        <p class="mt-3">
+
+            Already registered?
+
+            <a href="{% url 'login' %}">
+                Login here
+            </a>
+     </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

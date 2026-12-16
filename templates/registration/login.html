@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-5">
+
+        <div class="card shadow p-4">
+
+            <h2 class="text-center mb-4">
+                Volunteer Login
+            </h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+
+                    <div class="alert alert-danger">
+                        Invalid email or password.
+                    </div>
+
+                {% endif %}
+
+                <div class="mb-3">
+
+                    <label>Email</label>
+
+                    {{ form.username }}
+
+                </div>
+                <div class="mb-3">
+
+                    <label>Password</label>
+
+                    {{ form.password }}
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success w-100">
+
+                    Login
+
+                </button>
+
+            </form>
+
+             </div>
+
+    </div>
+
+</div>
+{% endblock %}

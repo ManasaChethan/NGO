@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2>My Profile</h2>
+
+    <hr>
+
+    <p>
+        <strong>Name:</strong>
+        {{ user.first_name }} {{ user.last_name }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ user.email }}
+    </p>
+
+    <p>
+        <strong>Volunteer Type:</strong>
+        {{ profile.get_volunteer_type_display }}
+    </p>
+
+
+    {% if profile.volunteer_type == 'student' %}
+
+        <p>
+            <strong>College:</strong>
+            {{ profile.college_name }}
+        </p>
+
+        <p>
+            <strong>Course:</strong>
+            {{ profile.course }}
+        </p>
+
+        <p>
+            <strong>Year/Semester:</strong>
+            {{ profile.year_sem }}
+        </p>
+
+    {% else %}
+
+        <p>
+            <strong>Company:</strong>
+            {{ profile.company_name }}
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

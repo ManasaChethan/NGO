@@ -1,0 +1,30 @@
+body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-title {
+    color: #198754;
+    font-weight: bold;
+}
+
+h1, h2 {
+    color: #198754;
+}
+
+.btn-success {
+    border-radius: 6px;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 50px;
+}
