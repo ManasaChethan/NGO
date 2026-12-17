@@ -59,5 +59,9 @@ urlpatterns = [
         views.profile,
         name='profile'
     ),
-
+    path(
+        'reports/export-data/',
+        views.export_ngo_data,
+        name='export_ngo_data'
+    ),
 ]
